@@ -29,7 +29,7 @@ const pres = new pptxgen();
 pres.layout = "LAYOUT_16x9"; // 10 x 5.625 in
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
 pres.title = "Penerapan Distribusi Binomial pada Free Throw Dwight Howard";
-pres.author = "Kelompok [Nomor Kelompok]";
+pres.author = "Kelompok M";
 const SC = pres.SchemeColor;
 
 // ---------------------------------------------------------------- layout
@@ -95,7 +95,7 @@ s.addText("Penerapan Distribusi Binomial pada Free Throw Dwight Howard", { place
 s.addText([
   { text: "NBA musim reguler 2010–2011", options: { breakLine: true } },
   { text: "Tugas Besar Teori Peluang (CAK2GAB3)", options: { breakLine: true, color: SC.text2 } },
-  { text: "Kelompok [Nomor Kelompok] · [Kelas]", options: { color: SC.text2 } },
+  { text: "Kelompok M · IF-49-08", options: { color: SC.text2 } },
 ], { placeholder: "body" });
 s.addImage({ path: LOGO, x: 7.45, y: 1.25, w: 1.9, h: 1.9 * 2371 / 1943, altText: "Logo Telkom University", objectName: "logo" });
 s.addNotes("Perkenalkan kelompok. Topik: memodelkan lemparan bebas Dwight Howard dengan distribusi Binomial memakai data nyata NBA.");

@@ -134,12 +134,12 @@ const sampul = [
   new Paragraph({ alignment: AlignmentType.CENTER, children: [run("NBA MUSIM REGULER 2010–2011", { bold: true, size: 32 })] }),
   logoParagraph(),
   new Paragraph({ spacing: { before: 500 }, alignment: AlignmentType.CENTER, children: [run("Disusun oleh:", { size: 24 })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, children: [run("Kelompok [Nomor Kelompok]", { bold: true })] }),
-  ...[1, 2, 3, 4, 5].map((i) => new Paragraph({ alignment: AlignmentType.CENTER, children: [run(`[Nama Anggota ${i}]  –  [NIM]`)] })),
-  new Paragraph({ spacing: { before: 400 }, alignment: AlignmentType.CENTER, children: [run("Kelas: [Kelas]")] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, children: [run("Dosen Pengampu: [Nama Dosen]")] }),
-  new Paragraph({ spacing: { before: 700 }, alignment: AlignmentType.CENTER, children: [run("[PROGRAM STUDI]", { bold: true })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, children: [run("[FAKULTAS]", { bold: true })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, children: [run("Kelompok M", { bold: true })] }),
+  ...["Hairul Hakim Kusaeri", "Fadhlan Akbar Shobari", "Muhammad Irgie Dapiandri"].map((nama) => new Paragraph({ alignment: AlignmentType.CENTER, children: [run(nama)] })),
+  new Paragraph({ spacing: { before: 400 }, alignment: AlignmentType.CENTER, children: [run("Kelas: IF-49-08")] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, children: [run("Dosen Pengampu: Dr. Arnida Lailatul Latifah, S.Si., M.Sc.")] }),
+  new Paragraph({ spacing: { before: 700 }, alignment: AlignmentType.CENTER, children: [run("PROGRAM STUDI S1 INFORMATIKA", { bold: true })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, children: [run("FAKULTAS INFORMATIKA", { bold: true })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, children: [run("TELKOM UNIVERSITY", { bold: true })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, children: [run("2026", { bold: true })] }),
 ];
@@ -148,9 +148,9 @@ const depan = [
   new Paragraph({ heading: HeadingLevel.HEADING_1, alignment: AlignmentType.CENTER, children: [run("KATA PENGANTAR", { bold: true, size: 28 })] }),
   P("Puji syukur kami panjatkan ke hadirat Tuhan Yang Maha Esa karena atas rahmat-Nya kami dapat menyelesaikan makalah tugas besar mata kuliah Teori Peluang (CAK2GAB3) yang berjudul “Penerapan Distribusi Binomial pada Lemparan Bebas (Free Throw) Dwight Howard, NBA Musim Reguler 2010–2011”."),
   P("Makalah ini bertujuan menerapkan distribusi khusus peubah acak diskret, yaitu distribusi Binomial, pada permasalahan nyata. Data yang digunakan adalah data publik pencatatan lemparan bebas pertandingan NBA. Pengolahan data dilakukan dengan bantuan Python pada Google Colab/Jupyter Notebook."),
-  P("Kami mengucapkan terima kasih kepada dosen pengampu, [Nama Dosen], atas bimbingannya, serta kepada semua pihak yang telah membantu. Kami menyadari makalah ini masih memiliki kekurangan, sehingga kritik dan saran yang membangun sangat kami harapkan."),
-  new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { before: 400 }, children: [run("[Kota], [Tanggal] Desember 2026")] }),
-  new Paragraph({ alignment: AlignmentType.RIGHT, children: [run("Kelompok [Nomor Kelompok]")] }),
+  P("Kami mengucapkan terima kasih kepada dosen pengampu, Dr. Arnida Lailatul Latifah, S.Si., M.Sc., atas bimbingannya, serta kepada semua pihak yang telah membantu. Kami menyadari makalah ini masih memiliki kekurangan, sehingga kritik dan saran yang membangun sangat kami harapkan."),
+  new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { before: 400 }, children: [run("Bandung, 27 Desember 2026")] }),
+  new Paragraph({ alignment: AlignmentType.RIGHT, children: [run("Kelompok M")] }),
   new Paragraph({ heading: HeadingLevel.HEADING_1, alignment: AlignmentType.CENTER, pageBreakBefore: true, children: [run("DAFTAR ISI", { bold: true, size: 28 })] }),
   new TableOfContents("Daftar Isi", { hyperlink: true, headingStyleRange: "1-2" }),
 ];
@@ -493,7 +493,7 @@ const numberingConfig = [
 ];
 
 const doc = new Document({
-  creator: "Kelompok [Nomor Kelompok]",
+  creator: "Kelompok M",
   title: "Penerapan Distribusi Binomial pada Free Throw Dwight Howard",
   features: { updateFields: true },
   styles: {

@@ -22,7 +22,7 @@ cells = [
     md("""# Demo Pengolahan Data: Distribusi Binomial
 ## Studi Kasus Free Throw Dwight Howard, NBA Musim Reguler 2010–2011
 
-**Mata Kuliah:** Teori Peluang (CAK2GAB3) · **Kelompok:** [Nomor Kelompok]
+**Mata Kuliah:** Teori Peluang (CAK2GAB3) · **Kelompok:** M
 
 Notebook ini menjalankan seluruh langkah tugas:
 
