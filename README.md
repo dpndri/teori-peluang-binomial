@@ -22,12 +22,10 @@ Uji chi-square menghasilkan statistik 1,680 dengan p-value 0,794. Pada taraf 5%,
 
 | Folder | Isi |
 |---|---|
-| `makalah/` | Makalah dalam format Word dan PDF |
-| `presentasi/` | Slide PowerPoint dan PDF |
 | `notebook/` | Notebook perhitungan |
 | `data/` | Dataset `free_throws.csv` |
-| `output/` | Grafik, gambar rumus, dan hasil perhitungan (`hasil.json`) |
-| `scripts/` | Skrip analisis dan pembuat dokumen |
+| `output/` | Grafik dan hasil perhitungan (`hasil.json`) |
+| `scripts/` | Skrip analisis dan pembuat notebook |
 
 ## Menjalankan Notebook
 
@@ -45,15 +43,10 @@ python -m venv .venv
 .venv/Scripts/python scripts/analisis.py
 ```
 
-Hasilnya tersimpan di `output/`. Untuk membuat ulang notebook, makalah, dan slide (perlu Node.js dan Microsoft Office):
+Hasilnya tersimpan di `output/`. Untuk membuat ulang notebook:
 
 ```bash
-npm install
 .venv/Scripts/python scripts/buat_notebook.py
-node scripts/buat_makalah.js
-.venv/Scripts/python scripts/rumus_slide.py
-node scripts/buat_presentasi.js
-powershell -ExecutionPolicy Bypass -File scripts/render_office.ps1
 ```
 
 </details>

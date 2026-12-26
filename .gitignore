@@ -4,3 +4,16 @@ __pycache__/
 .ipynb_checkpoints/
 ~$*
 review/
+
+# Makalah dan slide hanya disimpan lokal
+makalah/
+presentasi/
+output/rumus/
+scripts/buat_makalah.js
+scripts/buat_presentasi.js
+scripts/omml.js
+scripts/apply_theme.js
+scripts/rumus_slide.py
+scripts/render_office.ps1
+package.json
+package-lock.json
