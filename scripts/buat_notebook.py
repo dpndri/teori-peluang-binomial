@@ -94,10 +94,10 @@ $$X = \\text{banyaknya lemparan bebas yang masuk dari } n = 10 \\text{ lemparan 
 
 Nilai yang mungkin: $X \\in \\{0, 1, 2, \\dots, 10\\}$ (diskret).
 
-Syarat eksperimen Binomial terpenuhi:
+Keempat syarat eksperimen Binomial diperiksa sebagai berikut:
 1. Banyak percobaan tetap, yaitu $n = 10$.
 2. Setiap percobaan hanya punya dua hasil: masuk (sukses) atau gagal.
-3. Peluang sukses $p$ dianggap sama di setiap lemparan.
+3. Peluang sukses $p$ dianggap sama di setiap lemparan (diuji di bagian akhir).
 4. Antarlemparan dianggap saling bebas (diuji di bagian akhir).
 
 Maka $X \\sim \\text{Binomial}(n, p)$ dengan fungsi peluang
@@ -258,7 +258,7 @@ print("Kesimpulan:", "H0 ditolak: p tidak persis konstan (Binomial = pendekatan)
 1. $X \\sim \\text{{Binomial}}(n = 10,\\ p \\approx {k(H['p'])})$ cocok menggambarkan banyak free throw masuk Dwight Howard per 10 lemparan (uji chi-square: χ² = {k(H['chi2']['stat'])}, p-value = {k(H['chi2']['p_value'])}, H₀ tidak ditolak).
 2. Peluang tepat 6 masuk ≈ {k(H['peristiwa_teori']['P(X=6)'])}. Peluang minimal 8 masuk ≈ {k(H['peristiwa_teori']['P(X>=8)'])}. Peluang paling banyak 4 masuk ≈ {k(H['peristiwa_teori']['P(X<=4)'])}. Peluang 5–7 masuk ≈ {k(H['peristiwa_teori']['P(5<=X<=7)'])}.
 3. $E(X) = {k(H['mean_teori'])}$ dan $\\operatorname{{Var}}(X) = {k(H['var_teori'])}$, dekat dengan mean data {k(H['mean_emp'])} dan variansi data {k(H['var_emp'])}.
-4. Independensi lemparan ke-1 dan ke-2 tidak ditolak (p-value {k(H['trip']['ind_p_value'])}), keacakan seluruh barisan juga tidak ditolak (uji runs, p-value {k(H['runs']['p_value'])}). Lemparan ke-2 lebih sering masuk daripada ke-1 (McNemar, p-value {k(H['trip']['mcnemar_p'])}), jadi $p$ konstan adalah pendekatan, tetapi tetap cocok dengan data."""),
+4. Independensi lemparan ke-1 dan ke-2 tidak ditolak (p-value {k(H['trip']['ind_p_value'])}), keacakan seluruh barisan juga tidak ditolak (uji runs, p-value {k(H['runs']['p_value'])}). Lemparan ke-2 lebih sering masuk daripada ke-1 (McNemar, p-value {k(H['trip']['mcnemar_p'])}), jadi $p$ konstan adalah pendekatan, tetapi masih konsisten dengan data."""),
 ]
 
 nb = nbf.v4.new_notebook()
