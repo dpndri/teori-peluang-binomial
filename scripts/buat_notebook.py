@@ -63,7 +63,7 @@ Dwight Howard adalah pemain NBA yang dikenal kuat di bawah ring tetapi lemah dal
 Tim lawan sering sengaja melakukan pelanggaran agar ia harus menembak free throw.
 Pertanyaannya: **jika Howard melakukan 10 lemparan bebas, berapa peluang ia memasukkan sejumlah tertentu?**
 
-**Eksperimen:** setiap lemparan bebas adalah satu percobaan dengan dua hasil, *masuk* atau *gagal*.
+**Eksperimen acak:** satu lemparan bebas dengan dua hasil, *masuk* atau *gagal*.
 Data diambil dari dataset publik *NBA Free Throws* (Kaggle), yang mencatat 618.019 lemparan bebas musim 2006–2016.
 Kita ambil semua lemparan bebas Howard di musim reguler 2010–2011 (tanpa laga eksibisi All-Star), lalu urutkan secara kronologis."""),
     code("""d = df[(df.player == "Dwight Howard") & (df.season == "2010 - 2011") & (df.playoffs == "regular")].copy()
@@ -79,7 +79,7 @@ print("Gagal               :", N_total - masuk)
 d[["game", "period", "time", "play", "shot_made"]].head(10)"""),
 
     md(f"""Lemparan bebas yang berurutan dibagi menjadi **blok berisi 10 lemparan**.
-Setiap blok adalah satu kali pengulangan eksperimen "10 lemparan bebas".
+Setiap blok adalah satu percobaan Binomial.
 Dari {H['N_total']} lemparan diperoleh {H['k_blok']} blok penuh. Sisa {H['sisa']} lemparan terakhir tidak dipakai untuk pembentukan blok."""),
     code("""n = 10
 shots = d.shot_made.to_numpy()
@@ -94,9 +94,9 @@ $$X = \\text{banyaknya lemparan bebas yang masuk dari } n = 10 \\text{ lemparan 
 
 Nilai yang mungkin: $X \\in \\{0, 1, 2, \\dots, 10\\}$ (diskret).
 
-Keempat syarat eksperimen Binomial diperiksa sebagai berikut:
-1. Banyak percobaan tetap, yaitu $n = 10$.
-2. Setiap percobaan hanya punya dua hasil: masuk (sukses) atau gagal.
+Keempat syarat proses Bernoulli diperiksa sebagai berikut:
+1. Banyak ulangan tetap, yaitu $n = 10$.
+2. Setiap lemparan hanya punya dua hasil: masuk (sukses) atau gagal.
 3. Peluang sukses $p$ dianggap sama di setiap lemparan (diuji di bagian akhir).
 4. Antarlemparan dianggap saling bebas (diuji di bagian akhir).
 
@@ -205,7 +205,7 @@ print("Kesimpulan:", "H0 tidak ditolak, data cocok dengan Binomial" if chi2 < st
 
     md("""## Kasus tambahan: kunjungan 2 lemparan bebas (n = 2)
 
-Saat dilanggar ketika menembak, Howard mendapat **2 lemparan bebas**. Ini eksperimen Binomial alami dengan $n = 2$.
+Saat dilanggar ketika menembak, Howard mendapat **2 lemparan bebas**. Ini percobaan Binomial alami dengan $n = 2$.
 Misalkan $Y$ = banyak lemparan masuk dalam satu kunjungan 2 lemparan. Jadi $Y \\sim \\text{Binomial}(2, p)$, dan
 $E(Y) = 2p$ adalah rata-rata poin per kunjungan."""),
     code("""d["ke"] = d.play.str.extract(r"free throw (\\d) of (\\d)")[0]
