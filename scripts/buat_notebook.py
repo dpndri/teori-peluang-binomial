@@ -201,7 +201,7 @@ dof = len(kelas) - 2
 print(pd.DataFrame({"kelas": list(kelas), "O": O, "E": E.round(2)}).to_string(index=False))
 print(f"\\nchi2 = {chi2:.4f}, dof = {dof}, p-value = {stats.chi2.sf(chi2, dof):.4f}")
 print(f"nilai kritis (α = 0,05) = {stats.chi2.ppf(0.95, dof):.4f}")
-print("Kesimpulan:", "H0 tidak ditolak, data cocok dengan Binomial" if chi2 < stats.chi2.ppf(0.95, dof) else "H0 ditolak")"""),
+print("Kesimpulan:", "H0 tidak ditolak, data konsisten dengan Binomial" if chi2 < stats.chi2.ppf(0.95, dof) else "H0 ditolak")"""),
 
     md("""## Kasus tambahan: kunjungan 2 lemparan bebas (n = 2)
 
@@ -255,7 +255,7 @@ print("Kesimpulan:", "H0 ditolak: p tidak persis konstan (Binomial = pendekatan)
 
     md(f"""## Kesimpulan
 
-1. $X \\sim \\text{{Binomial}}(n = 10,\\ p \\approx {k(H['p'])})$ cocok menggambarkan banyak free throw masuk Dwight Howard per 10 lemparan (uji chi-square: χ² = {k(H['chi2']['stat'])}, p-value = {k(H['chi2']['p_value'])}, H₀ tidak ditolak).
+1. $X \\sim \\text{{Binomial}}(n = 10,\\ p \\approx {k(H['p'])})$ konsisten dengan data banyak free throw masuk Dwight Howard per 10 lemparan (uji chi-square: χ² = {k(H['chi2']['stat'])}, p-value = {k(H['chi2']['p_value'])}, H₀ tidak ditolak).
 2. Peluang tepat 6 masuk ≈ {k(H['peristiwa_teori']['P(X=6)'])}. Peluang minimal 8 masuk ≈ {k(H['peristiwa_teori']['P(X>=8)'])}. Peluang paling banyak 4 masuk ≈ {k(H['peristiwa_teori']['P(X<=4)'])}. Peluang 5–7 masuk ≈ {k(H['peristiwa_teori']['P(5<=X<=7)'])}.
 3. $E(X) = {k(H['mean_teori'])}$ dan $\\operatorname{{Var}}(X) = {k(H['var_teori'])}$, dekat dengan mean data {k(H['mean_emp'])} dan variansi data {k(H['var_emp'])}.
 4. Independensi lemparan ke-1 dan ke-2 tidak ditolak (p-value {k(H['trip']['ind_p_value'])}), keacakan seluruh barisan juga tidak ditolak (uji runs, p-value {k(H['runs']['p_value'])}). Lemparan ke-2 lebih sering masuk daripada ke-1 (McNemar, p-value {k(H['trip']['mcnemar_p'])}), jadi $p$ konstan adalah pendekatan, tetapi masih konsisten dengan data."""),
